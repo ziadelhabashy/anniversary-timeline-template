@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anniversary Timeline with Photos &amp; Dates – Free HTML Template</title>
+<meta name="description" content="An anniversary timeline you scroll through: your moments together with photos and dates, a live counter of days together, and a message at the end. Free single-file HTML template.">
+<meta name="keywords" content="anniversary website, relationship timeline, our story page, love timeline, anniversary gift, days together counter, romantic website, html template">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/anniversary-timeline-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anniversary Timeline with Photos &amp; Dates – Free HTML Template">
+<meta property="og:description" content="Anniversary timeline you scroll through, with photos, dates and a live counter of your time together. Free HTML template.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/anniversary-timeline-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/anniversary-timeline-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💞</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3DCD8;
+    --band: #9E2B3E;
+    --ink: #3A1E25;
+    --soft: #7D5059;
+    --line: #C98A93;
+    --paper: #FFF9F6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 17px/1.6 "Karla", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, .num { font-family: "Cormorant Garamond", Georgia, serif; line-height: 1.05; font-weight: 600; }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--band); outline-offset: 3px; }
+
+  /* hero */
+  .hero {
+    min-height: 100svh; background: var(--band); color: var(--paper);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    gap: 1.2rem;
+    padding: calc(env(safe-area-inset-top, 0px) + 2rem) 1.25rem 3rem;
+    position: relative;
+  }
+  .hero .names { font-size: 1.05rem; letter-spacing: .02em; opacity: .85; }
+  .hero h1 { font-size: clamp(2.6rem, 11vw, 4.6rem); font-style: italic; font-weight: 500; }
+  .since { display: flex; gap: 1.4rem; flex-wrap: wrap; justify-content: center; margin-top: .6rem; }
+  .since div { min-width: 80px; }
+  .since .num { display: block; font-size: clamp(2.4rem, 10vw, 3.6rem); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .since span { font-size: .9rem; opacity: .85; }
+  .scroll-cue {
+    position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 1.4rem); left: 50%; transform: translateX(-50%);
+    background: none; border: 0; color: var(--paper); opacity: .85; font-size: .95rem;
+    display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .6rem;
+  }
+  .scroll-cue svg { animation: nudge 1.4s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateY(6px); } }
+
+  /* timeline */
+  .timeline { position: relative; max-width: 980px; margin: 0 auto; padding: 4rem 1.25rem 2rem; }
+  .timeline::before {
+    content: ""; position: absolute; top: 4rem; bottom: 2rem; left: calc(1.25rem + 11px); width: 2px;
+    background: var(--line);
+  }
+  .moment {
+    position: relative; padding-left: 2.6rem; margin-bottom: 3.2rem;
+    opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s ease;
+  }
+  .moment.seen { opacity: 1; transform: none; }
+  .moment::before {
+    content: ""; position: absolute; left: 4px; top: .35rem; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--band); box-shadow: 0 0 0 5px var(--bg);
+  }
+  .date { color: var(--band); font-weight: 700; font-size: .95rem; }
+  .moment h3 { font-size: clamp(1.7rem, 6vw, 2.2rem); margin: .2rem 0 .6rem; }
+  .moment p { color: var(--soft); max-width: 60ch; }
+  .photo {
+    margin-top: 1rem; background: var(--paper); padding: 10px 10px 34px; border-radius: 4px;
+    box-shadow: 0 18px 40px -22px rgba(58,30,37,.55);
+    max-width: 420px; transform: rotate(var(--tilt, -1.5deg));
+    position: relative;
+  }
+  .photo img, .photo .ph { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
+  .photo .ph {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem;
+    background: repeating-linear-gradient(45deg, #F1E1DE 0 14px, #EAD3CF 14px 28px);
+    color: var(--soft); border: 0; font-size: .95rem; width: 100%;
+  }
+  .photo .cap { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.05rem; color: var(--soft); }
+  .photo input { display: none; }
+
+  @media (min-width: 760px) {
+    .timeline::before { left: 50%; margin-left: -1px; }
+    .moment { width: 50%; padding: 0 3rem 0 0; text-align: right; }
+    .moment p { margin-left: auto; }
+    .moment .photo { margin-left: auto; }
+    .moment::before { left: auto; right: -8px; }
+    .moment:nth-child(even) { margin-left: 50%; padding: 0 0 0 3rem; text-align: left; }
+    .moment:nth-child(even) p, .moment:nth-child(even) .photo { margin-left: 0; }
+    .moment:nth-child(even)::before { right: auto; left: -8px; }
+    .moment:nth-child(even) .photo { --tilt: 1.5deg; }
+  }
+
+  /* ending */
+  .ending {
+    background: var(--band); color: var(--paper); text-align: center;
+    padding: 5rem 1.5rem calc(env(safe-area-inset-bottom, 0px) + 5rem);
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  }
+  .ending svg { width: 64px; fill: var(--paper); }
+  .ending h2 { font-size: clamp(2.4rem, 10vw, 4rem); font-style: italic; font-weight: 500; }
+  .ending .lines { display: grid; gap: .6rem; max-width: 36ch; font-size: 1.1rem; }
+  .ending .sign { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.5rem; margin-top: .6rem; }
+  .ending .tip { font-size: .85rem; opacity: .7; margin-top: 2rem; max-width: 40ch; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    .moment { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="names">{{SENDER}} &amp; {{RECIPIENT}}</p>
+  <h1>{{TITLE}}</h1>
+  <p>{{SUBTITLE}}</p>
+  <div class="since" aria-live="off">
+    <div><b class="num" id="years">0</b><span>years</span></div>
+    <div><b class="num" id="days">0</b><span>days</span></div>
+    <div><b class="num" id="hours">0</b><span>hours</span></div>
+  </div>
+  <button class="scroll-cue" id="cue">{{SCROLL_HINT}}
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+</header>
+
+<main class="timeline" id="timeline"></main>
+
+<footer class="ending">
+  <svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88 C20 66 2 48 2 27 C2 12 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 12 98 27 C98 48 80 66 50 88Z"/></svg>
+  <h2>{{END_TITLE}}</h2>
+  <div class="lines" data-lines="END_MESSAGE"></div>
+  <p class="sign">{{SENDER}}</p>
+  <p class="tip" id="tip">{{PHOTO_TIP}}</p>
+</footer>
+
+<script>
+  // ============ EDIT THIS: everything personal is here ============
+  const CONFIG = {
+    RECIPIENT: 'Their Name',
+    SENDER: 'Your Name',
+    PAGE_TITLE: 'Our story, {{RECIPIENT}}',
+
+    TITLE: 'Our Story',
+    SUBTITLE: 'Together for',
+    TOGETHER_SINCE: '2023-02-14',     // the day it all started: 'YYYY-MM-DD'
+    SCROLL_HINT: 'Scroll through our story',
+
+    // Your moments, oldest first. PHOTO is a file next to index.html (e.g. 'photos/1.jpg')
+    // or a full image link. Leave PHOTO as '' to show an empty frame.
+    MOMENTS: [
+      { DATE: '[Date, e.g. 14 Feb 2023]', TITLE: '[The day we met]',          TEXT: '[A few lines about this moment]', PHOTO: '', CAPTION: '[Photo caption]' },
+      { DATE: '[Date]',                   TITLE: '[Our first date]',          TEXT: '[A few lines about this moment]', PHOTO: '', CAPTION: '[Photo caption]' },
+      { DATE: '[Date]',                   TITLE: '[Our first trip]',          TEXT: '[A few lines about this moment]', PHOTO: '', CAPTION: '[Photo caption]' },
+      { DATE: '[Date]',                   TITLE: '[A day I will never forget]', TEXT: '[A few lines about this moment]', PHOTO: '', CAPTION: '[Photo caption]' },
+      { DATE: '[Date]',                   TITLE: '[Today]',                   TEXT: '[A few lines about where you are now]', PHOTO: '', CAPTION: '[Photo caption]' }
+    ],
+
+    END_TITLE: 'And counting…',
+    END_MESSAGE: [
+      '[Your anniversary message]',
+      '[Happy anniversary, {{RECIPIENT}}]'
+    ],
+
+    // Shown under the ending only while some frames are empty. Set to '' to hide.
+    PHOTO_TIP: 'Tip: tap an empty frame to try a photo from your phone. It only shows on this device; to make photos show for everyone, add them in the MOMENTS list.'
+  };
+
+  // ---------- Fills the page from CONFIG (no need to edit below) ----------
+  function tpl(s, depth) {
+    depth = depth || 0;
+    return String(s).replace(/\{\{(\w+)\}\}/g, (m, k) =>
+      k in CONFIG ? (depth < 3 ? tpl(CONFIG[k], depth + 1) : String(CONFIG[k])) : m);
+  }
+  (function fill() {
+    if (!/^\s*(her|his|their|your)\s+name\s*$/i.test(CONFIG.RECIPIENT || '')) document.title = tpl(CONFIG.PAGE_TITLE);
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n => { if (n.nodeValue.includes('{{')) n.nodeValue = tpl(n.nodeValue); });
+    document.querySelectorAll('[data-lines]').forEach(el => {
+      el.textContent = '';
+      (CONFIG[el.dataset.lines] || []).forEach(t => {
+        const p = document.createElement('p');
+        p.textContent = tpl(t);
+        el.appendChild(p);
+      });
+    });
+  })();
+
+  {
+    const $ = id => document.getElementById(id);
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+    // counter
+    const start = new Date(CONFIG.TOGETHER_SINCE + 'T00:00:00').getTime();
+    function count() {
+      const now = new Date();
+      const s = new Date(start);
+      let years = now.getFullYear() - s.getFullYear();
+      const anniv = new Date(s); anniv.setFullYear(s.getFullYear() + years);
+      if (anniv > now) { years--; anniv.setFullYear(anniv.getFullYear() - 1); }
+      const ms = Math.max(0, now - anniv);
+      $('years').textContent = Math.max(0, years);
+      $('days').textContent = Math.floor(ms / 864e5);
+      $('hours').textContent = Math.floor(ms / 36e5) % 24;
+    }
+    if (!isNaN(start)) { count(); setInterval(count, 30000); }
+    else document.querySelector('.since').style.display = 'none';
+
+    // moments
+    const tl = $('timeline');
+    let empty = 0;
+    (CONFIG.MOMENTS || []).forEach((m, i) => {
+      const art = el('article', 'moment');
+      art.appendChild(el('p', 'date', tpl(m.DATE || '')));
+      art.appendChild(el('h3', '', tpl(m.TITLE || '')));
+      if (m.TEXT) art.appendChild(el('p', '', tpl(m.TEXT)));
+      const fig = el('figure', 'photo');
+      if (m.PHOTO) {
+        const img = el('img');
+        img.src = m.PHOTO; img.alt = tpl(m.CAPTION || m.TITLE || ''); img.loading = 'lazy';
+        fig.appendChild(img);
+      } else {
+        empty++;
+        const ph = el('button', 'ph');
+        ph.type = 'button';
+        ph.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg><span></span>';
+        ph.querySelector('span').textContent = 'Add a photo';
+        const input = el('input'); input.type = 'file'; input.accept = 'image/*';
+        ph.addEventListener('click', () => input.click());
+        input.addEventListener('change', () => {
+          const f = input.files && input.files[0];
+          if (!f) return;
+          const img = el('img'); img.alt = tpl(m.CAPTION || ''); img.src = URL.createObjectURL(f);
+          ph.replaceWith(img);
+        });
+        fig.appendChild(ph); fig.appendChild(input);
+      }
+      if (m.CAPTION) fig.appendChild(el('figcaption', 'cap', tpl(m.CAPTION)));
+      art.appendChild(fig);
+      tl.appendChild(art);
+    });
+    if (!empty || !CONFIG.PHOTO_TIP) $('tip').remove();
+
+    // reveal on scroll
+    const moments = document.querySelectorAll('.moment');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+      }), { threshold: .15 });
+      moments.forEach(m => io.observe(m));
+    } else moments.forEach(m => m.classList.add('seen'));
+
+    $('cue').addEventListener('click', () => tl.scrollIntoView());
+  }
+</script>
+</body>
+</html>
